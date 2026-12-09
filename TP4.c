@@ -23,6 +23,24 @@ void generationAleatoire(groupe * population)
 			
 }		
 }
+
+void generationAleatoire(groupe * population)
+{
+	population->nombre=NBPOPULATION;
+	population->membres=malloc(NBPOPULATION*sizeof(circuit));
+	for(int i = 0; i < NBPOPULATION; i++){
+		for(int j = 0; j < MAX; j++){
+			population->membres[i].gene[j] = j;
+		}
+		for(int j = 0; j < MAX; j++){
+			int r = rand() % MAX;
+			int temp = population->membres[i].gene[j];
+			population->membres[i].gene[j] = population->membres[i].gene[r];
+			population->membres[i].gene[r] = temp;
+		}
+	}
+}
+
 int evaluation(groupe *population)
 {
     int best = 0;

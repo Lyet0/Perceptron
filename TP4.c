@@ -23,3 +23,33 @@ void generationAleatoire(groupe * population)
 			
 }		
 }
+int evaluation(groupe *population)
+{
+    int best = 0;
+    for (int i = 0; i < population->nombre; i++) {
+        calculDistance(&population->membres[i]);
+        if (population->membres[i].score < population->membres[best].score) {
+            best = i;
+        }
+    }
+    population->best = best;
+
+    double entropy = 0.0;
+    for (int k = 0; k < MAX; k++) {
+        for (int j = 0; j < MAX; j++) {
+            int cvj = 0;
+            for (int i = 0; i < population->nombre; i++) {
+                if (population->membres[i].gene[j] == k) {
+                    cvj++;
+                }
+            }
+            if (cvj > 0) {
+                double p = (double)cvj / population->nombre;
+                entropy -= p * log2(p);
+            }
+        }
+    }
+
+    population->entropy = (int)(entropy * 1000.0);
+    return population->membres[best].score;
+}

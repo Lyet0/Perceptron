@@ -53,3 +53,28 @@ int evaluation(groupe *population)
     population->entropy = (int)(entropy * 1000.0);
     return population->membres[best].score;
 }
+
+void selection(groupe * population, groupe * parents)
+{
+	int tab[NBPARENTS];
+	for(int i = 0; i < NBPARENTS; i++){
+		int tab[i] = 0; 
+		int a = 1;
+		for(int j = 0; j < population->nombre; j++){
+			if(population->membres[j].score < population->membres[tab[i]].score){
+				for(int k = 0; k < i; k++){
+					if(tab[k] == j){
+						a = 0;
+					}
+				}
+				if(a == 1){
+					tab[i] = j;
+				}
+			}
+		}
+		parents->membres[i] = population->membres[tab[i]];
+	}
+}
+
+
+

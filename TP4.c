@@ -93,6 +93,33 @@ void selection(groupe * population, groupe * parents)
 		parents->membres[i] = population->membres[tab[i]];
 	}
 }
-
-
+void reproduction(groupe * population, groupe parents)
+{
+	bool deja_la[MAX-1];
+	for (int i=0; i<population->nombre;i++) {
+		int *p1=parents.membres[rand()%parents.nombre].gene;
+		int *p2=parents.membres[rand()%parents.nombre].gene;
+		int c1=rand()%MAX-2;
+		int c2=rand()%MAX-1;
+		circuit fils=population->membres[i];
+		for (int q=0;q<MAX-1;q++ ){
+			deja_la[q]=false;
+		}
+		for (int j=c1; j<c2;j++){
+			fils.gene[i]=p1[i];
+			deja_la[fils.gene[i]]=true; 
+			}
+		int pos=0;
+			for (int j=0; j<MAX-1;j++){
+				if ((deja_la[p2[j]]==false) && (pos<MAX)){
+					while (pos>=c1 && pos<=c2){
+					pos++;
+					}
+					fils.gene[pos]=p2[pos];
+					deja_la[fils.gene[pos]]=true; 
+				}
+			}
+		population->membres[i]=fils;
+	}
+}
 

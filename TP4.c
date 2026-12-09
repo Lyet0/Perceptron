@@ -123,3 +123,60 @@ void reproduction(groupe * population, groupe parents)
 	}
 }
 
+
+
+
+
+
+
+void reproduction(groupe * population, const groupe *parents)
+{
+	for(int i = 0; i < population->nombre; i++){
+		int p1 = rand() % NBPARENTS;
+		int p2 = rand() % NBPARENTS;
+		while (p2 == p1) {
+			p2 = rand() % NBPARENTS;
+		}
+		int crossover_point1 = rand() % (MAX / 2);
+		int crossover_point2 = crossover_point1 + (MAX / 2);
+
+		for (int j = 0; j < MAX; j++){
+			population->membres[i].gene[j] = -1;
+		}
+
+		for (int j = crossover_point1; j < crossover_point2; j++){
+			population->membres[i].gene[j] = parents->membres[p1].gene[j];
+		}
+
+		for (int j = 0; j < crossover_point1; j++){
+			for (int k = 0; k < MAX; k++){
+				if(parents->membres[p2].gene[j] != population->membres[i].gene[j]){
+					population->membres[i].gene[j] = parents->membres[p2].gene[j];
+				}
+			}
+		}
+		for (int j = crossover_point2; j < MAX; j++){
+			for (int k = 0; k < MAX; k++){
+				if(parents->membres[p2].gene[j] != population->membres[i].gene[j]){
+					population->membres[i].gene[j] = parents->membres[p2].gene[j];
+				}
+			}
+		}
+	}
+}
+
+//===============================================
+void mutation(groupe * population)
+{
+	for (int i = 0; i < population->nombre; i++) {
+		for (int j =0; j < MAX*MUTATION_RATE; j++) {
+			int r1 = rand() % MAX;
+			int r2 = rand() % MAX;
+			int temp = population->membres[i].gene[r1];
+			population->membres[i].gene[r1] = population->membres[i].gene[r2];
+			population->membres[i].gene[r2] = temp;
+		}
+	}
+}
+
+
